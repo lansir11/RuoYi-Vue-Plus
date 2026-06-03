@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.intern.mapper.InternApplicationMapper">
+
+    <select id="selectApplicationPage" resultType="org.dromara.intern.domain.vo.InternApplicationVo">
+        SELECT
+            a.id,
+            a.company_id,
+            c.company_name,
+            a.job_id,
+            j.job_name,
+            a.resume_id,
+            r.resume_name,
+            a.apply_channel,
+            a.apply_time,
+            a.current_status,
+            a.priority,
+            a.expected_salary,
+            a.remark,
+            a.create_by,
+            a.create_time,
+            a.update_by,
+            a.update_time
+        FROM intern_application a
+            LEFT JOIN intern_company c ON c.id = a.company_id AND c.tenant_id = a.tenant_id AND c.del_flag = '0'
+            LEFT JOIN intern_job j ON j.id = a.job_id AND j.tenant_id = a.tenant_id AND j.del_flag = '0'
+            LEFT JOIN intern_resume r ON r.id = a.resume_id AND r.tenant_id = a.tenant_id AND r.del_flag = '0'
+        ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectApplicationList" resultType="org.dromara.intern.domain.vo.InternApplicationVo">
+        SELECT
+            a.id,
+            a.company_id,
+            c.company_name,
+            a.job_id,
+            j.job_name,
+            a.resume_id,
+            r.resume_name,
+            a.apply_channel,
+            a.apply_time,
+            a.current_status,
+            a.priority,
+            a.expected_salary,
+            a.remark,
+            a.create_by,
+            a.create_time,
+            a.update_by,
+            a.update_time
+        FROM intern_application a
+            LEFT JOIN intern_company c ON c.id = a.company_id AND c.tenant_id = a.tenant_id AND c.del_flag = '0'
+            LEFT JOIN intern_job j ON j.id = a.job_id AND j.tenant_id = a.tenant_id AND j.del_flag = '0'
+            LEFT JOIN intern_resume r ON r.id = a.resume_id AND r.tenant_id = a.tenant_id AND r.del_flag = '0'
+        ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectApplicationById" resultType="org.dromara.intern.domain.vo.InternApplicationVo">
+        SELECT
+            a.id,
+            a.company_id,
+            c.company_name,
+            a.job_id,
+            j.job_name,
+            a.resume_id,
+            r.resume_name,
+            a.apply_channel,
+            a.apply_time,
+            a.current_status,
+            a.priority,
+            a.expected_salary,
+            a.remark,
+            a.create_by,
+            a.create_time,
+            a.update_by,
+            a.update_time
+        FROM intern_application a
+            LEFT JOIN intern_company c ON c.id = a.company_id AND c.tenant_id = a.tenant_id AND c.del_flag = '0'
+            LEFT JOIN intern_job j ON j.id = a.job_id AND j.tenant_id = a.tenant_id AND j.del_flag = '0'
+            LEFT JOIN intern_resume r ON r.id = a.resume_id AND r.tenant_id = a.tenant_id AND r.del_flag = '0'
+        WHERE a.id = #{id}
+            AND a.del_flag = '0'
+    </select>
+
+</mapper>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.intern.mapper.InternJobMapper">
+
+    <select id="selectJobPage" resultType="org.dromara.intern.domain.vo.InternJobVo">
+        SELECT
+            j.id,
+            j.company_id,
+            c.company_name,
+            j.job_name,
+            j.job_type,
+            j.city,
+            j.salary_min,
+            j.salary_max,
+            j.education_required,
+            j.experience_required,
+            j.tech_stack,
+            j.jd_url,
+            j.deadline_time,
+            j.job_status,
+            j.remark,
+            j.create_by,
+            j.create_time,
+            j.update_by,
+            j.update_time
+        FROM intern_job j
+            LEFT JOIN intern_company c ON c.id = j.company_id AND c.tenant_id = j.tenant_id AND c.del_flag = '0'
+        ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectJobList" resultType="org.dromara.intern.domain.vo.InternJobVo">
+        SELECT
+            j.id,
+            j.company_id,
+            c.company_name,
+            j.job_name,
+            j.job_type,
+            j.city,
+            j.salary_min,
+            j.salary_max,
+            j.education_required,
+            j.experience_required,
+            j.tech_stack,
+            j.jd_url,
+            j.deadline_time,
+            j.job_status,
+            j.remark,
+            j.create_by,
+            j.create_time,
+            j.update_by,
+            j.update_time
+        FROM intern_job j
+            LEFT JOIN intern_company c ON c.id = j.company_id AND c.tenant_id = j.tenant_id AND c.del_flag = '0'
+        ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectJobById" resultType="org.dromara.intern.domain.vo.InternJobVo">
+        SELECT
+            j.id,
+            j.company_id,
+            c.company_name,
+            j.job_name,
+            j.job_type,
+            j.city,
+            j.salary_min,
+            j.salary_max,
+            j.education_required,
+            j.experience_required,
+            j.tech_stack,
+            j.jd_url,
+            j.deadline_time,
+            j.job_status,
+            j.remark,
+            j.create_by,
+            j.create_time,
+            j.update_by,
+            j.update_time
+        FROM intern_job j
+            LEFT JOIN intern_company c ON c.id = j.company_id AND c.tenant_id = j.tenant_id AND c.del_flag = '0'
+        WHERE j.id = #{id}
+            AND j.del_flag = '0'
+    </select>
+
+</mapper>

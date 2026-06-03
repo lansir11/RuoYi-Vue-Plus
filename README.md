@@ -1,189 +1,577 @@
-<img src="https://foruda.gitee.com/images/1679673773341074847/178e8451_1766278.png" width="50%" height="50%">
-<div style="height: 10px; clear: both;"></div>
+# 实习投递管理系统
 
-- - -
-## 平台简介
+> 基于 `dromara/RuoYi-Vue-Plus 5.X` 二次开发的 Java 后端实习求职管理系统。项目围绕“公司调研、岗位管理、简历版本、投递跟进、面试复盘、数据统计”构建完整业务闭环，适合作为 Java 后端实习简历项目和面试讲解项目。
 
-[![码云Gitee](https://gitee.com/dromara/RuoYi-Vue-Plus/badge/star.svg?theme=blue)](https://gitee.com/dromara/RuoYi-Vue-Plus)
-[![GitHub](https://img.shields.io/github/stars/dromara/RuoYi-Vue-Plus.svg?label=Github%20Stars)](https://github.com/dromara/RuoYi-Vue-Plus)
-[![Star](https://gitcode.com/dromara/RuoYi-Vue-Plus/star/badge.svg)](https://gitcode.com/dromara/RuoYi-Vue-Plus)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://gitee.com/dromara/RuoYi-Vue-Plus/blob/5.X/LICENSE)
-<br>
-[![RuoYi-Vue-Plus](https://img.shields.io/badge/RuoYi_Vue_Plus-5.6.1-success.svg)](https://gitee.com/dromara/RuoYi-Vue-Plus)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-blue.svg)]()
-[![JDK-17](https://img.shields.io/badge/JDK-17-green.svg)]()
-[![JDK-21](https://img.shields.io/badge/JDK-21-green.svg)]()
+## 项目介绍
 
-> Dromara RuoYi-Vue-Plus 是重写 RuoYi-Vue 针对 `分布式集群与多租户` 场景全方位升级(不兼容原框架)
+实习投递管理系统是一个面向学生和求职者的投递过程管理平台，帮助用户统一管理目标公司、实习岗位、简历版本、投递记录、面试记录、标签和附件，并通过统计看板分析投递效率、面试转化率、Offer 转化率等关键指标。
 
-> 项目代码、文档 均开源免费可商用 遵循开源协议在项目中保留开源协议文件即可<br>
-活到老写到老 为兴趣而开源 为学习而开源 为让大家真正可以学到技术而开源
+项目不是简单 CRUD 练习，而是在成熟后台管理框架上完成业务模块二次开发，覆盖后端分层设计、权限控制、数据隔离、Excel 导入导出、文件上传、状态流转、统计分析和前端可视化等企业后台常见能力。
 
-> 系统演示: [传送门](https://plus-doc.dromara.org/#/common/demo_system)
+## 项目背景
 
-> 官方前端项目地址: [gitee](https://gitee.com/JavaLionLi/plus-ui) - [github](https://github.com/JavaLionLi/plus-ui) - [gitcode](https://gitcode.com/dromara/plus-ui)<br>
-> 成员前端项目地址: 基于vben5 [ruoyi-plus-vben5](https://github.com/imdap/ruoyi-plus-vben5)<br>
-> 成员前端项目地址: 基于soybean [ruoyi-plus-soybean](https://gitee.com/xlsea/ruoyi-plus-soybean)<br>
-> 成员项目地址: 删除多租户与工作流 [RuoYi-Vue-Plus-Single](https://gitee.com/ColorDreams/RuoYi-Vue-Plus-Single)<br>
+Java 后端实习求职过程中，投递信息通常分散在表格、邮件、招聘 App 和聊天记录中，容易出现以下问题：
 
-> 文档地址: [plus-doc](https://plus-doc.dromara.org) 国内加速: [plus-doc.top](https://plus-doc.top)
+- 投递公司和岗位信息难以统一维护
+- 同一个岗位可能重复投递
+- 简历版本、投递渠道和面试反馈缺少关联
+- 投递状态流转没有日志，复盘困难
+- 无法量化统计回复率、面试率、Offer 转化率
 
-## 赞助商
+本项目将求职投递过程抽象为后台管理系统中的业务对象，通过规范化数据表和权限模型沉淀完整流程，既能解决真实求职管理问题，也能展示 Java 后端工程能力。
 
-MaxKey 业界领先单点登录产品 - https://gitee.com/dromara/MaxKey <br>
-CCFlow 驰聘低代码-流程-表单 - https://gitee.com/opencc/RuoYi-JFlow <br>
-数舵科技 软件定制开发APP小程序等 - https://www.shuduokeji.com/ <br>
-引迈信息 软件开发平台 - https://www.jnpfsoft.com/index.html?from=plus-doc <br>
-Mall4J 高质量Java商城系统 - https://www.mall4j.com/cn/?statId=11 <br>
-aizuda flowlong 工作流 - https://gitee.com/aizuda/flowlong <br>
-Ruoyi-Plus-Uniapp - https://ruoyi.plus <br>
-Topiam IAM/IDaaS身份管理平台 - https://www.topiam.cn/ <br>
+## 技术栈
 
-[如何成为赞助商 加群联系作者详谈 每日PV2500-3000 IP1700-2500](https://plus-doc.dromara.org/#/common/add_group)
+### 后端
 
-# 本框架与RuoYi的功能差异
+| 技术 | 说明 |
+| --- | --- |
+| Java 17+ / Java 21 | 后端运行环境 |
+| Spring Boot 3.5.x | 应用基础框架 |
+| Sa-Token | 登录认证、接口权限控制 |
+| MyBatis-Plus | ORM、分页、逻辑删除、多租户支持 |
+| MySQL | 业务数据存储 |
+| Redis / Redisson | 缓存、登录态、分布式能力 |
+| FastExcel | Excel 导入导出、导入模板 |
+| Hutool / Lombok / MapStruct Plus | 工具、实体转换、代码简化 |
+| SpringDoc | 接口文档支持 |
+| RuoYi-Vue-Plus | 后台管理基座 |
 
-| 功能          | 本框架                                                                                                               | RuoYi                                                                              |
-|-------------|-------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
-| 前端项目        | 采用 Vue3 + TS + ElementPlus 重写                                                                                     | 基于Vue2/Vue3 + JS                                                                   | 
-| 后端项目结构      | 采用插件化 + 扩展包形式 结构解耦 易于扩展                                                                                           | 模块相互注入耦合严重难以扩展                                                                     | 
-| 后端代码风格      | 严格遵守Alibaba规范与项目统一配置的代码格式化                                                                                        | 代码书写与常规结构不同阅读障碍大                                                                   |
-| Web容器       | 采用 Undertow 基于 XNIO 的高性能容器                                                                                        | 采用 Tomcat                                                                          |
-| 权限认证        | 采用 Sa-Token、Jwt 静态使用功能齐全 低耦合 高扩展                                                                                  | Spring Security 配置繁琐扩展性极差                                                          |
-| 权限注解        | 采用 Sa-Token 支持注解 登录校验、角色校验、权限校验、二级认证校验、HttpBasic校验、忽略校验<br/>角色与权限校验支持多种条件 如 `AND` `OR` 或 `权限 OR 角色` 等复杂表达式        | 只支持是否存在匹配                                                                          |
-| 三方鉴权        | 采用 JustAuth 第三方登录组件 支持微信、钉钉等数十种三方认证                                                                               | 无                                                                                  |
-| 关系数据库支持     | 原生支持 MySQL、Oracle、PostgreSQL、SQLServer<br/>可同时使用异构切换(支持其他 mybatis-plus 支持的所有数据库 只需要增加jdbc依赖即可使用 达梦金仓等均有成功案例)      | 支持 Mysql、Oracle 不支持同时使用、不支持异构切换                                                    |
-| 缓存数据库       | 支持 Redis >= 6 支持大部分新功能特性 如 分布式限流、分布式队列                                                                            | Redis 简单 get set 支持                                                                |
-| Redis客户端    | 采用 Redisson Redis官方推荐 基于Netty的客户端工具<br/>支持Redis 90%以上的命令 底层优化规避很多不正确的用法 例如: keys被转换为scan<br/>支持单机、哨兵、单主集群、多主集群等模式 | Lettuce + RedisTemplate 支持模式少 工具使用繁琐<br/>连接池采用 common-pool Bug多经常性出问题              |
-| 缓存注解        | 采用 Spring-Cache 注解 对其扩展了实现支持了更多功能<br/>例如 过期时间 最大空闲时间 组最大长度等 只需一个注解即可完成数据自动缓存                                      | 需手动编写Redis代码逻辑                                                                     |
-| ORM框架       | 采用 Mybatis-Plus 基于对象几乎不用写SQL全java操作 功能强大插件众多<br/>例如多租户插件 分页插件 乐观锁插件等等                                             | 采用 Mybatis 基于XML需要手写SQL                                                            |
-| SQL监控       | 采用 p6spy 可输出完整SQL与执行时间监控                                                                                          | log输出 需手动拼接sql与参数无法快速查看调试问题                                                        |
-| 数据分页        | 采用 Mybatis-Plus 分页插件<br/>框架对其进行了扩展 对象化分页对象 支持多种方式传参 支持前端多排序 复杂排序                                                  | 采用 PageHelper 仅支持单查询分页 参数只能从param传 只能单排序 功能扩展性差 体验不好                               |
-| 数据权限        | 采用 Mybatis-Plus 插件 自行分析拼接SQL 无感式过滤<br/>只需为Mapper设置好注解条件 支持多种自定义 不限于部门角色                                           | 采用 注解+aop 实现 基于部门角色 生成的sql兼容性差 不支持其他业务扩展<br/>生成sql后需手动拼接到具体业务sql上 对于多个Mapper查询不起作用 |
-| 数据脱敏        | 采用 注解 + jackson 序列化期间脱敏 支持不同模块不同的脱敏条件<br/>支持多种策略 如身份证、手机号、地址、邮箱、银行卡等 可自行扩展                                        | 无                                                                                  |
-| 数据加解密       | 采用 注解 + mybatis 拦截器 对存取数据期间自动加解密<br/>支持多种策略 如BASE64、AES、RSA、SM2、SM4等                                              | 无                                                                                  |
-| 接口传输加密      | 采用 动态 AES + RSA 加密请求 body 每一次请求秘钥都不同大幅度降低可破解性                                                                     | 无                                                                                  |
-| 数据翻译        | 采用 注解 + jackson 序列化期间动态修改数据 数据进行翻译<br/>支持多种模式: `映射翻译` `直接翻译` `其他扩展条件翻译` 接口化两步即可完成自定义扩展 内置多种翻译实现                   | 无                                                                                  |
-| 多数据源框架      | 采用 dynamic-datasource 支持市面大部分数据库<br/>通过yml配置即可动态管理异构不同种类的数据库 也可通过前端页面添加数据源<br/>支持spel表达式从请求头参数等条件切换数据源            | 基于 druid 手动编写代码配置数据源 配置繁琐 支持性差                                                     |
-| 多数据源事务      | 采用 dynamic-datasource 支持多数据源不同种类的数据库事务回滚                                                                          | 不支持                                                                                |
-| 数据库连接池      | 采用 HikariCP Spring官方内置连接池 配置简单 以性能与稳定性闻名天下                                                                        | 采用 druid bug众多 社区维护差 活跃度低 配置众多繁琐性能一般                                               |
-| 数据库主键       | 采用 雪花ID 基于时间戳的 有序增长 唯一ID 再也不用为分库分表 数据合并主键冲突重复而发愁                                                                  | 采用 数据库自增ID 支持数据量有限 不支持多数据源主键唯一                                                     |
-| WebSocket协议 | 基于 Spring 封装的 WebSocket 协议 扩展了Token鉴权与分布式会话同步 不再只是基于单机的废物                                                         | 无                                                                                  |
-| SSE推送       | 采用 Spring SSE 实现 扩展了Token鉴权与分布式会话同步                                                                               | 无                                                                                  |
-| 序列化         | 采用 Jackson Spring官方内置序列化 靠谱!!!                                                                                    | 采用 fastjson bugjson 远近闻名                                                           | 
-| 分布式幂等       | 参考美团GTIS防重系统简化实现(细节可看文档)                                                                                          | 手动编写注解基于aop实现                                                                      |
-| 分布式锁        | 采用 Lock4j 底层基于 Redisson                                                                                           | 无                                                                                  |
-| 分布式任务调度     | 采用 SnailJob 天生支持分布式 统一的管理中心 支持多种数据库 支持分片重试DAG任务流等                                                                 | 采用 Quartz 基于数据库锁性能差 集群需要做很多配置与改造                                                   | 
-| 文件存储        | 采用 Minio 分布式文件存储 天生支持多机、多硬盘、多分片、多副本存储<br/>支持权限管理 安全可靠 文件可加密存储                                                     | 采用 本机文件存储 文件裸漏 易丢失泄漏 不支持集群有单点效应                                                    |
-| 云存储         | 采用 AWS S3 协议客户端 支持 七牛、阿里、腾讯 等一切支持S3协议的厂家                                                                          | 不支持                                                                                |
-| 短信          | 采用 sms4j 短信融合包 支持数十种短信厂家 只需在yml配置好厂家密钥即可使用 可多厂家共用                                                                 | 不支持                                                                                |
-| 邮件          | 采用 mail-api 通用协议支持大部分邮件厂商                                                                                         | 不支持                                                                                |
-| 接口文档        | 采用 SpringDoc、javadoc 无注解零入侵基于java注释<br/>只需把注释写好 无需再写一大堆的文档注解了                                                     | 采用 Springfox 已停止维护 需要编写大量的注解来支持文档生成                                                | 
-| 校验框架        | 采用 Validation 支持注解与工具类校验 注解支持国际化                                                                                  | 仅支持注解 且注解不支持国际化                                                                    |
-| Excel框架     | 采用 FastExcel(原Alibaba EasyExcel) 基于插件化<br/>框架对其增加了很多功能 例如 自动合并相同内容 自动排列布局 字典翻译等                                   | 基于 POI 手写实现 功能有限 复杂 扩展性差                                                           |
-| 工作流支持       | 支持各种复杂审批 转办 委派 加减签 会签 或签 票签 等功能                                                                                   | 无                                                                                  |
-| 工具类框架       | 采用 Hutool、Lombok 上百种工具覆盖90%的使用需求 基于注解自动生成 get set 等简化框架大量代码                                                       | 手写工具稳定性差易出问题 工具数量有限 代码臃肿需自己手写 get set 等                                            | 
-| 监控框架        | 采用 SpringBoot-Admin 基于SpringBoot官方 actuator 探针机制<br/>实时监控服务状态 框架还为其扩展了在线日志查看监控                                    | 无                                                                                  | 
-| 链路追踪        | 采用 Apache SkyWalking 还在为请求不知道去哪了 到哪出了问题而烦恼吗<br/>用了它即可实时查看请求经过的每一处每一个节点                                            | 无                                                                                  |
-| 代码生成器       | 只需设计好表结构 一键生成所有crud代码与页面<br/>降低80%的开发量 把精力都投入到业务设计上<br/>框架为其适配MP、SpringDoc规范化代码 同时支持动态多数据源代码生成                    | 代码生成原生结构 只支持单数据源生成                                                                 |
-| 部署方式        | 支持 Docker 编排 一键搭建所有环境 让开发人员从此不再为搭建环境而烦恼                                                                           | 原生jar部署 其他环境需手动下载安装 自行搭建                                                           | 
-| 项目路径修改      | 提供详细的修改方案文档 并为其做了一些改动 非常简单即可修改成自己想要的                                                                              | 需要做很多改造 文档说明有限                                                                     |
-| 国际化         | 基于请求头动态返回不同语种的文本内容 开发难度低 有对应的工具类 支持大部分注解内容国际化                                                                     | 只提供基础功能 其他需自行编写扩展                                                                  |
-| 代码单例测试      | 提供单例测试 使用方式编写方法与maven多环境单测插件                                                                                      | 只提供基础功能 其他需自行编写扩展                                                                  |
-| Demo案例      | 提供框架功能的实际使用案例 单独一个模块提供了很多很全                                                                                       | 无                                                                                  |
+### 前端
 
+| 技术 | 说明 |
+| --- | --- |
+| Vue 3 | 前端框架 |
+| TypeScript | 类型约束 |
+| Element Plus | 管理后台 UI 组件 |
+| Vite | 构建工具 |
+| Pinia | 状态管理 |
+| ECharts | 统计图表 |
+| Axios | HTTP 请求 |
 
-## 本框架与RuoYi的业务差异
+## 系统架构
 
-| 业务     | 功能说明                                                                 | 本框架 | RuoYi            |
-|--------|----------------------------------------------------------------------|-----|------------------|
-| 租户管理   | 系统内租户的管理 如:租户套餐、过期时间、用户数量、企业信息等                                      | 支持  | 无                |
-| 租户套餐管理 | 系统内租户所能使用的套餐管理 如:套餐内所包含的菜单等                                          | 支持  | 无                |
-| 客户端管理  | 系统内对接的所有客户端管理 如: pc端、小程序端等<br>支持动态授权登录方式 如: 短信登录、密码登录等 支持动态控制token时效 | 支持  | 无                |
-| 用户管理   | 用户的管理配置 如:新增用户、分配用户所属部门、角色、岗位等                                       | 支持  | 支持               |
-| 部门管理   | 配置系统组织机构（公司、部门、小组） 树结构展现支持数据权限                                       | 支持  | 支持               |
-| 岗位管理   | 配置系统用户所属担任职务                                                         | 支持  | 支持               |
-| 菜单管理   | 配置系统菜单、操作权限、按钮权限标识等                                                  | 支持  | 支持               |
-| 角色管理   | 角色菜单权限分配、设置角色按机构进行数据范围权限划分                                           | 支持  | 支持               |
-| 字典管理   | 对系统中经常使用的一些较为固定的数据进行维护                                               | 支持  | 支持               |
-| 参数管理   | 对系统动态配置常用参数                                                          | 支持  | 支持               |
-| 通知公告   | 系统通知公告信息发布维护                                                         | 支持  | 支持               |
-| 操作日志   | 系统正常操作日志记录和查询 系统异常信息日志记录和查询                                          | 支持  | 支持               |
-| 登录日志   | 系统登录日志记录查询包含登录异常                                                     | 支持  | 支持               |
-| 文件管理   | 系统文件展示、上传、下载、删除等管理                                                   | 支持  | 无                |
-| 文件配置管理 | 系统文件上传、下载所需要的配置信息动态添加、修改、删除等管理                                       | 支持  | 无                |
-| 在线用户管理 | 已登录系统的在线用户信息监控与强制踢出操作                                                | 支持  | 支持               |
-| 定时任务   | 运行报表、任务管理(添加、修改、删除)、日志管理、执行器管理等                                      | 支持  | 仅支持任务与日志管理       |
-| 代码生成   | 多数据源前后端代码的生成（java、html、xml、sql）支持CRUD下载                              | 支持  | 仅支持单数据源          |
-| 系统接口   | 根据业务代码自动生成相关的api接口文档                                                 | 支持  | 支持               |
-| 服务监控   | 监视集群系统CPU、内存、磁盘、堆栈、在线日志、Spring相关配置等                                  | 支持  | 仅支持单机CPU、内存、磁盘监控 |
-| 缓存监控   | 对系统的缓存信息查询，命令统计等。                                                    | 支持  | 支持               |
-| 使用案例   | 系统的一些功能案例                                                            | 支持  | 不支持              |
+```mermaid
+flowchart LR
+    User["用户/管理员"] --> UI["Vue3 + Element Plus 前端"]
+    UI --> Router["动态路由 / 按钮权限"]
+    Router --> API["Axios API 层"]
+    API --> Controller["Spring Boot Controller"]
+    Controller --> Auth["Sa-Token 权限校验"]
+    Auth --> Service["业务 Service"]
+    Service --> Guard["数据隔离与安全校验"]
+    Guard --> Mapper["MyBatis-Plus Mapper"]
+    Mapper --> DB[("MySQL")]
+    Service --> Excel["FastExcel 导入导出"]
+    Service --> OSS["文件上传 / OSS 能力"]
+    Service --> Stat["统计聚合"]
+    Stat --> DB
+```
 
-## 参考文档
+### 后端模块结构
 
-使用框架前请仔细阅读文档重点注意事项
-<br>
->[初始化项目 必看](https://plus-doc.dromara.org/#/ruoyi-vue-plus/quickstart/init)
->>[https://plus-doc.dromara.org/#/ruoyi-vue-plus/quickstart/init](https://plus-doc.dromara.org/#/ruoyi-vue-plus/quickstart/init)
->
->[专栏与视频 入门必看](https://plus-doc.dromara.org/#/common/column)
->>[https://plus-doc.dromara.org/#/common/column](https://plus-doc.dromara.org/#/common/column)
->
->[部署项目 必看](https://plus-doc.dromara.org/#/ruoyi-vue-plus/quickstart/deploy)
->>[https://plus-doc.dromara.org/#/ruoyi-vue-plus/quickstart/deploy](https://plus-doc.dromara.org/#/ruoyi-vue-plus/quickstart/deploy)
->
->[如何加群](https://plus-doc.dromara.org/#/common/add_group)
->>[https://plus-doc.dromara.org/#/common/add_group](https://plus-doc.dromara.org/#/common/add_group)
->
->[参考文档 Wiki](https://plus-doc.dromara.org)
->>[https://plus-doc.dromara.org](https://plus-doc.dromara.org)
+```text
+ruoyi-modules/
+  ruoyi-intern/
+    src/main/java/org/dromara/intern/
+      controller/      # REST 接口
+      domain/          # Entity / Bo / Vo
+      mapper/          # Mapper 接口
+      service/         # Service 接口与实现
+      support/         # 权限、导入解析等辅助类
+    src/main/resources/mapper/intern/
+      *.xml            # 复杂联表查询和统计 SQL
+```
 
-## 软件架构图
+### 前端模块结构
 
-![Plus部署架构图](https://foruda.gitee.com/images/1678981882624240692/ae2a3f3e_1766278.png "Plus部署架构图.png")
+```text
+plus-ui/src/
+  api/intern/          # 实习投递系统 API 封装
+  views/intern/        # 公司、岗位、投递、面试、统计等页面
+```
 
-## 如何参与贡献
+## 核心功能
 
-[参与贡献的方式 https://plus-doc.dromara.org/#/common/contribution](https://plus-doc.dromara.org/#/common/contribution)
+### 1. 公司管理
 
-## 捐献作者
-作者为兼职做开源,平时还需要工作,如果帮到了您可以请作者吃个盒饭  
-<img src="https://foruda.gitee.com/images/1678975784848381069/d8661ed9_1766278.png" width="300px" height="450px" />
-<img src="https://foruda.gitee.com/images/1678975801230205215/6f96229d_1766278.png" width="300px" height="450px" />
+- 公司名称、简称、类型、行业、官网、城市、规模、融资阶段、备注维护
+- 支持新增、修改、删除、详情、分页查询、导入、导出
+- 支持公司标签绑定和附件关联
 
-## 演示图例
+### 2. 岗位管理
 
-|                                                                                            |                                                                                            |
-|--------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
-| ![输入图片说明](https://foruda.gitee.com/images/1680077524361362822/270bb429_1766278.png "屏幕截图") | ![输入图片说明](https://foruda.gitee.com/images/1680077619939771291/989bf9b6_1766278.png "屏幕截图") |
-| ![输入图片说明](https://foruda.gitee.com/images/1680077681751513929/1c27c5bd_1766278.png "屏幕截图") | ![输入图片说明](https://foruda.gitee.com/images/1680077721559267315/74d63e23_1766278.png "屏幕截图") |
-| ![输入图片说明](https://foruda.gitee.com/images/1680077765638904515/1b75d4a6_1766278.png "屏幕截图") | ![输入图片说明](https://foruda.gitee.com/images/1680078026375951297/eded7a4b_1766278.png "屏幕截图") |
-| ![输入图片说明](https://foruda.gitee.com/images/1680078237104531207/0eb1b6a7_1766278.png "屏幕截图") | ![输入图片说明](https://foruda.gitee.com/images/1680078254306078709/5931e22f_1766278.png "屏幕截图") |
-| ![输入图片说明](https://foruda.gitee.com/images/1680078287971528493/0b9af60a_1766278.png "屏幕截图") | ![输入图片说明](https://foruda.gitee.com/images/1680078308138770249/8d3b6696_1766278.png "屏幕截图") |
-| ![输入图片说明](https://foruda.gitee.com/images/1680078352553634393/db5ef880_1766278.png "屏幕截图") | ![输入图片说明](https://foruda.gitee.com/images/1680078378238393374/601e4357_1766278.png "屏幕截图") |
-| ![输入图片说明](https://foruda.gitee.com/images/1680078414983206024/2aae27c1_1766278.png "屏幕截图") | ![输入图片说明](https://foruda.gitee.com/images/1680078446738419874/ecce7d59_1766278.png "屏幕截图") |
-| ![输入图片说明](https://foruda.gitee.com/images/1680078475971341775/149e8634_1766278.png "屏幕截图") | ![输入图片说明](https://foruda.gitee.com/images/1680078491666717143/3fadece7_1766278.png "屏幕截图") |
-| ![输入图片说明](https://foruda.gitee.com/images/1680078558863188826/fb8ced2a_1766278.png "屏幕截图") | ![输入图片说明](https://foruda.gitee.com/images/1680078574561685461/ae68a0b2_1766278.png "屏幕截图") |
-| ![输入图片说明](https://foruda.gitee.com/images/1680078594932772013/9d8bfec6_1766278.png "屏幕截图") | ![输入图片说明](https://foruda.gitee.com/images/1680078626493093532/fcfe4ff6_1766278.png "屏幕截图") |
-| ![输入图片说明](https://foruda.gitee.com/images/1680078643608812515/0295bd4f_1766278.png "屏幕截图") | ![输入图片说明](https://foruda.gitee.com/images/1680078685196286463/d7612c81_1766278.png "屏幕截图") |
-| ![输入图片说明](https://foruda.gitee.com/images/1680078703877318597/56fce0bc_1766278.png "屏幕截图") | ![输入图片说明](https://foruda.gitee.com/images/1680078716586545643/b6dbd68f_1766278.png "屏幕截图") |
-| ![输入图片说明](https://foruda.gitee.com/images/1680078734103217688/eb1e6aa6_1766278.png "屏幕截图") | ![输入图片说明](https://foruda.gitee.com/images/1680078759131415480/73c525d8_1766278.png "屏幕截图") |
-| ![输入图片说明](https://foruda.gitee.com/images/1680078779416197879/75e3ed02_1766278.png "屏幕截图") | ![输入图片说明](https://foruda.gitee.com/images/1680078802329118061/77e10915_1766278.png "屏幕截图") |
-| ![输入图片说明](https://foruda.gitee.com/images/1680078893627848351/34a1c342_1766278.png "屏幕截图") | ![输入图片说明](https://foruda.gitee.com/images/1680078928175016986/f126ec4a_1766278.png "屏幕截图") |
-| ![输入图片说明](https://foruda.gitee.com/images/1680078941718318363/b68a0f72_1766278.png "屏幕截图") | ![输入图片说明](https://foruda.gitee.com/images/1680078963175518631/3bb769a1_1766278.png "屏幕截图") |
-| ![输入图片说明](https://foruda.gitee.com/images/1735829153637063344/3c21fd4c_1419627.png "屏幕截图") | ![输入图片说明](https://foruda.gitee.com/images/1735829181303499815/4522cefa_1419627.png "屏幕截图") |
-| ![输入图片说明](https://foruda.gitee.com/images/1735829377205259767/76a705d7_1419627.png "屏幕截图") | ![输入图片说明](https://foruda.gitee.com/images/1722959592856812900/e2d0d342_1419627.png "屏幕截图") |
-| ![输入图片说明](https://foruda.gitee.com/images/1680079274333484664/4dfdc7c0_1766278.png "屏幕截图") | ![输入图片说明](https://foruda.gitee.com/images/1680079290467458224/d6715fcf_1766278.png "屏幕截图") |
+- 岗位关联公司
+- 管理岗位名称、岗位类型、城市、薪资范围、学历要求、经验要求、技术栈、JD 链接、截止时间、岗位状态
+- 支持按公司、城市、岗位状态、技术栈筛选
+- 前端列表展示公司名称，新增/编辑时可选择公司
 
+### 3. 简历版本管理
 
+- 管理简历名称、目标岗位方向、文件地址、版本号、是否默认
+- 支持上传附件或绑定附件记录
+- 同一用户同一岗位方向只能设置一个默认简历
 
+### 4. 投递记录管理
 
+- 投递记录关联公司、岗位、简历版本
+- 管理投递渠道、投递时间、当前状态、优先级、期望薪资、备注
+- 状态包括：待投递、已投递、笔试、面试、Offer、已拒绝、已放弃
+- 新增投递时校验同一用户不能对同一岗位重复投递
+- 支持状态流转接口，每次状态变化写入日志表
+- 前端支持列表视图和 Kanban 看板视图
 
+### 5. 面试记录管理
 
+- 面试记录关联投递记录
+- 管理面试轮次、面试类型、面试时间、面试官、地点/会议链接、问题、回答复盘、结果、下次跟进时间
+- 支持按投递记录查看面试历史
+- 投递详情页展示面试时间线
+- 新增面试通过时自动更新投递状态
 
+### 6. 标签与附件管理
 
+- 标签支持公司标签、岗位标签、投递标签
+- 公司和岗位可绑定多个彩色标签
+- 附件可关联简历、公司、岗位、投递记录、面试记录
+- 复用 RuoYi-Vue-Plus 文件上传能力，支持上传、下载、删除
 
+### 7. 求职数据统计看板
 
+- 总投递数、已投递数、面试数、Offer 数、拒绝数
+- 回复率、面试率、Offer 转化率
+- 不同城市岗位数量
+- 不同技术栈岗位数量
+- 每周投递趋势
+- 不同公司类型投递分布
+- 支持按时间范围筛选
 
+### 8. Excel 导入导出
 
+- 公司管理：导入、导出、模板下载
+- 岗位管理：导入、导出、模板下载
+- 投递记录：导入、导出、模板下载
+- 面试记录：导出
+- 导入时进行字段校验、关联数据解析和错误提示
+
+## 数据库设计
+
+初始化 SQL：
+
+- `script/sql/intern_job_application.sql`
+- `script/sql/intern_job_application_demo_data.sql`
+
+### 核心数据表
+
+| 表名 | 说明 |
+| --- | --- |
+| `intern_company` | 公司表，记录目标公司基础信息 |
+| `intern_job` | 岗位表，记录实习岗位信息并关联公司 |
+| `intern_application` | 投递记录表，系统核心表，关联公司、岗位、简历 |
+| `intern_application_status_log` | 投递状态变更日志表，记录每次状态流转 |
+| `intern_interview` | 面试记录表，关联投递记录 |
+| `intern_resume` | 简历版本表，记录不同岗位方向的简历版本 |
+| `intern_tag` | 标签表，支持公司、岗位、投递标签 |
+| `intern_biz_tag_rel` | 业务标签关联表，公司/岗位/投递与标签多对多关系 |
+| `intern_attachment` | 附件表，关联简历、公司、岗位、投递、面试等业务对象 |
+
+### 表关系
+
+```mermaid
+erDiagram
+    intern_company ||--o{ intern_job : "has"
+    intern_company ||--o{ intern_application : "applied_to"
+    intern_job ||--o{ intern_application : "target"
+    intern_resume ||--o{ intern_application : "used_by"
+    intern_application ||--o{ intern_application_status_log : "status_changes"
+    intern_application ||--o{ intern_interview : "interviews"
+    intern_tag ||--o{ intern_biz_tag_rel : "binds"
+    intern_company ||--o{ intern_biz_tag_rel : "company_tags"
+    intern_job ||--o{ intern_biz_tag_rel : "job_tags"
+    intern_application ||--o{ intern_biz_tag_rel : "application_tags"
+    intern_attachment }o--|| intern_company : "optional"
+    intern_attachment }o--|| intern_job : "optional"
+    intern_attachment }o--|| intern_application : "optional"
+    intern_attachment }o--|| intern_interview : "optional"
+    intern_attachment }o--|| intern_resume : "optional"
+```
+
+### 通用字段
+
+业务表统一遵循 RuoYi-Vue-Plus 风格，包含：
+
+| 字段 | 说明 |
+| --- | --- |
+| `id` | 主键 ID |
+| `tenant_id` | 租户 ID |
+| `create_by` | 创建人 |
+| `create_time` | 创建时间 |
+| `update_by` | 更新人 |
+| `update_time` | 更新时间 |
+| `del_flag` | 逻辑删除标识 |
+| `remark` | 备注 |
+
+## 页面截图占位
+
+> 以下路径为截图占位，部署或本地运行后可替换为真实截图，适合放入 GitHub 项目页和简历附件。
+
+### 统计看板
+
+![统计看板](docs/screenshots/dashboard.png)
+
+### 公司管理
+
+![公司管理](docs/screenshots/company-list.png)
+
+### 岗位管理
+
+![岗位管理](docs/screenshots/job-list.png)
+
+### 投递记录列表
+
+![投递记录列表](docs/screenshots/application-list.png)
+
+### 投递 Kanban 看板
+
+![投递 Kanban 看板](docs/screenshots/application-kanban.png)
+
+### 面试记录
+
+![面试记录](docs/screenshots/interview-list.png)
+
+## 启动步骤
+
+### 1. 环境准备
+
+| 环境 | 建议版本 |
+| --- | --- |
+| JDK | 17+，推荐 21 |
+| Maven | 3.8+ |
+| Node.js | 20+ |
+| MySQL | 8.x |
+| Redis | 6.x+ |
+
+### 2. 拉取后端和前端
+
+```bash
+git clone <your-repo-url>
+cd RuoYi-Vue-Plus-git
+```
+
+前端项目位于同级目录：
+
+```bash
+cd ../plus-ui
+```
+
+### 3. 初始化数据库
+
+创建数据库：
+
+```sql
+CREATE DATABASE `ry-vue` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+```
+
+按顺序导入：
+
+```text
+1. RuoYi-Vue-Plus 官方基础 SQL
+2. script/sql/intern_job_application.sql
+3. script/sql/intern_job_application_demo_data.sql
+```
+
+### 4. 修改后端配置
+
+修改 `ruoyi-admin/src/main/resources/application-dev.yml`：
+
+```yaml
+spring:
+  datasource:
+    dynamic:
+      datasource:
+        master:
+          url: jdbc:mysql://localhost:3306/ry-vue
+          username: root
+          password: your_password
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: ruoyi123
+```
+
+### 5. 启动后端
+
+```bash
+mvn -pl ruoyi-admin -am -DskipTests clean package
+java -jar ruoyi-admin/target/ruoyi-admin.jar
+```
+
+默认地址：
+
+```text
+http://localhost:8080
+```
+
+### 6. 启动前端
+
+```bash
+cd ../plus-ui
+npm install
+npm run dev
+```
+
+默认地址：
+
+```text
+http://localhost:80
+```
+
+### 7. 构建验证
+
+后端：
+
+```bash
+mvn -pl ruoyi-modules/ruoyi-intern -am -DskipTests compile
+mvn -pl ruoyi-admin -am -DskipTests clean package
+```
+
+前端：
+
+```bash
+npm run build:prod
+```
+
+## 接口示例
+
+> 实际调用需携带登录后的 `Authorization` Token，以下仅展示业务接口结构。
+
+### 公司分页查询
+
+```bash
+curl -X GET "http://localhost:8080/intern/company/list?pageNum=1&pageSize=10&companyName=字节" \
+  -H "Authorization: Bearer <token>"
+```
+
+### 新增公司
+
+```bash
+curl -X POST "http://localhost:8080/intern/company" \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "companyName": "示例科技有限公司",
+    "shortName": "示例科技",
+    "companyType": "民营企业",
+    "industry": "互联网",
+    "city": "杭州",
+    "companySize": "500-999人",
+    "financingStage": "B轮",
+    "remark": "Java 后端实习重点关注公司"
+  }'
+```
+
+### 岗位分页查询
+
+```bash
+curl -X GET "http://localhost:8080/intern/job/list?pageNum=1&pageSize=10&city=北京&jobStatus=open&techStack=Java" \
+  -H "Authorization: Bearer <token>"
+```
+
+### 新增投递记录
+
+```bash
+curl -X POST "http://localhost:8080/intern/application" \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "companyId": 1,
+    "jobId": 1001,
+    "resumeId": 2001,
+    "applyChannel": "Boss直聘",
+    "applyTime": "2026-06-03 10:00:00",
+    "currentStatus": "applied",
+    "priority": "high",
+    "expectedSalary": "200-300/天",
+    "remark": "已内推，等待 HR 回复"
+  }'
+```
+
+### 投递状态流转
+
+```bash
+curl -X PUT "http://localhost:8080/intern/application/changeStatus" \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "id": 3001,
+    "toStatus": "interview",
+    "changeReason": "收到一面通知"
+  }'
+```
+
+### 统计看板
+
+```bash
+curl -X GET "http://localhost:8080/intern/dashboard?beginTime=2026-05-01&endTime=2026-06-30" \
+  -H "Authorization: Bearer <token>"
+```
+
+## 权限设计
+
+系统复用 RuoYi-Vue-Plus 的菜单、角色、按钮权限和 Sa-Token 权限注解。
+
+### 菜单权限
+
+| 模块 | 菜单权限 |
+| --- | --- |
+| 统计看板 | `intern:dashboard:list` |
+| 公司管理 | `intern:company:list` |
+| 岗位管理 | `intern:job:list` |
+| 简历版本 | `intern:resume:list` |
+| 投递记录 | `intern:application:list` |
+| 面试记录 | `intern:interview:list` |
+| 标签管理 | `intern:tag:list` |
+| 附件管理 | `intern:attachment:list` |
+
+### 按钮权限
+
+| 操作 | 权限后缀 |
+| --- | --- |
+| 查询 | `query` |
+| 新增 | `add` |
+| 修改 | `edit` |
+| 删除 | `remove` |
+| 导出 | `export` |
+| 导入 | `import` |
+| 状态流转 | `changeStatus` |
+| 设置默认简历 | `setDefault` |
+| 标签绑定 | `bind` |
+| 附件下载 | `download` |
+
+### 数据隔离
+
+- 普通用户只能查看、修改、删除自己创建的数据
+- 管理员和租户管理员可查看全部数据
+- 新增岗位时校验公司归属
+- 新增投递时校验公司、岗位、简历归属
+- 新增面试时校验投递记录归属
+- 标签绑定、附件绑定、附件下载均进行业务对象归属校验
+- 删除操作统一使用逻辑删除
+
+## 技术亮点
+
+1. 基于成熟后台框架二次开发
+   不是从零搭建玩具项目，而是在 RuoYi-Vue-Plus 5.X 基础上扩展独立业务模块，遵循企业后台分层规范。
+
+2. 完整业务闭环
+   从公司、岗位、简历、投递、面试、标签、附件到统计看板，覆盖真实实习投递流程。
+
+3. 投递状态流转与日志追踪
+   投递状态变化通过专门接口处理，并写入状态变更日志，方便复盘和审计。
+
+4. 数据隔离与越权防护
+   普通用户只能操作自己的数据，管理员可查看全量数据，避免跨用户访问公司、岗位、简历、投递、面试等记录。
+
+5. Excel 导入导出
+   复用项目现有 Excel 能力，实现公司、岗位、投递导入导出和模板下载，导入时支持字段校验和错误提示。
+
+6. 统计看板
+   聚合投递数、面试数、Offer 数、回复率、面试率、Offer 转化率，并通过折线图、柱状图、饼图展示。
+
+7. 前端双视图
+   投递记录同时支持表格列表和 Kanban 看板，适合展示不同状态下的求职进度。
+
+8. 多租户与逻辑删除
+   表结构包含 `tenant_id` 和 `del_flag`，遵循 RuoYi-Vue-Plus 多租户与逻辑删除规范。
+
+## 项目难点和解决方案
+
+### 难点 1：如何避免同一用户重复投递同一岗位
+
+**问题：** 同一个岗位可能通过不同渠道重复录入，导致统计失真。
+
+**解决方案：** 在投递新增逻辑中基于 `create_by + job_id + del_flag` 做重复校验，普通用户不能对同一岗位重复创建投递记录。
+
+### 难点 2：投递状态变化如何可追溯
+
+**问题：** 如果只在投递表保存当前状态，无法知道从哪个状态变更而来。
+
+**解决方案：** 设计 `intern_application_status_log` 表，每次状态流转记录原状态、目标状态、操作人、操作时间和变更原因。
+
+### 难点 3：普通用户和管理员的数据范围不同
+
+**问题：** 后台系统中如果只做菜单权限，普通用户仍可能通过接口访问他人数据。
+
+**解决方案：** 在 Service 层封装数据归属校验逻辑，查询列表时追加 `create_by` 条件，详情、修改、删除、绑定、下载等敏感操作统一校验 owner。
+
+### 难点 4：导入数据需要解析关联对象
+
+**问题：** Excel 导入岗位和投递时，用户更适合填写公司名称、岗位名称、简历名称，而不是数据库 ID。
+
+**解决方案：** 导入监听器中根据当前用户范围解析公司、岗位、简历，并对必填字段、关联存在性和归属权限进行校验，最终返回逐行错误提示。
+
+### 难点 5：统计看板需要兼顾权限和聚合性能
+
+**问题：** 统计数据既要按当前用户隔离，又要支持多维度聚合。
+
+**解决方案：** 后端统计 Mapper 统一接收时间范围和 owner 条件，在 SQL 层完成城市、技术栈、周趋势、公司类型等聚合，减少前端计算压力。
+
+## 后续优化方向
+
+- 增加投递提醒和面试提醒，支持定时任务或站内通知
+- 增加邮件/日历集成，将面试时间同步到日历
+- 增加 AI 简历匹配建议，根据 JD 和简历内容给出优化建议
+- 增加投递漏斗分析，展示从投递到 Offer 的转化路径
+- 增加岗位收藏和公司黑名单能力
+- 增加移动端或小程序端，方便随时记录投递状态
+- 增加单元测试和接口自动化测试，覆盖核心 Service 逻辑
+- 增加 Docker Compose，一键启动 MySQL、Redis、后端和前端
+
+## 自测记录
+
+已完成的自测项：
+
+- 后端 `ruoyi-intern` 模块编译通过
+- 后端 `ruoyi-admin` 打包通过
+- 前端生产构建通过
+- 实习模块前端类型筛查未发现命中错误
+- 菜单、按钮权限、Controller 权限、SQL 权限静态检查通过
+- Mapper XML UTF-8 解析通过
+- 初始化测试数据数量满足：20 家公司、50 个岗位、80 条投递、30 条面试
+
+本地动态联调注意事项：
+
+- 后端运行依赖 MySQL 和 Redis
+- 请确认 `application-dev.yml` 中数据库用户名、密码与本机一致
+- 请确认 Redis `6379` 端口可访问，并配置正确密码
+
+## 适合写进简历的项目描述
+
+### 简历项目描述
+
+**实习投递管理系统｜Java 后端开发｜RuoYi-Vue-Plus 二次开发**
+
+基于 RuoYi-Vue-Plus 5.X 二次开发实习投递管理系统，围绕 Java 后端实习求职场景设计公司、岗位、简历、投递、面试、标签、附件和统计看板等模块。负责后端业务建模、数据库设计、CRUD 接口、权限控制、数据隔离、Excel 导入导出、投递状态流转日志和统计接口开发，并完成前端管理页面、投递 Kanban 看板和可视化图表联调。
+
+### 可量化亮点
+
+- 设计 9 张核心业务表，覆盖公司、岗位、投递、面试、简历、标签、附件等求职业务对象
+- 实现 8 个业务模块和 1 个统计看板，支持投递全流程管理
+- 实现普通用户和管理员数据隔离，防止越权访问他人投递记录
+- 实现投递状态流转日志，支持状态追踪和面试复盘
+- 实现公司、岗位、投递 Excel 导入导出和导入模板，提升批量录入效率
+- 实现城市、技术栈、周投递趋势、公司类型分布等多维统计
+
+### 面试讲解重点
+
+- 为什么选择 RuoYi-Vue-Plus 作为二开基座
+- 如何从求职流程抽象出领域模型和表关系
+- 如何设计投递状态机和状态变更日志
+- 如何在 Service 层做数据隔离和越权校验
+- 如何复用项目已有 Excel、分页、权限、文件上传能力
+- 如何设计统计接口并保证普通用户只能统计自己的数据
+
+## 致谢
+
+本项目基于开源项目 [dromara/RuoYi-Vue-Plus](https://github.com/dromara/RuoYi-Vue-Plus) 二次开发，感谢原项目提供的后台管理基础能力。

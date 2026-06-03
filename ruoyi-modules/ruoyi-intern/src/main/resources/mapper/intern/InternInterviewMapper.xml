@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.intern.mapper.InternInterviewMapper">
+
+    <sql id="interviewSelect">
+        SELECT
+            i.id,
+            i.application_id,
+            c.company_name,
+            j.job_name,
+            i.round_no,
+            i.interview_type,
+            i.interview_time,
+            i.location,
+            i.interviewer,
+            i.question_note,
+            i.review_note,
+            i.result,
+            i.next_follow_time,
+            i.remark,
+            i.create_by,
+            i.create_time,
+            i.update_by,
+            i.update_time
+        FROM intern_interview i
+            LEFT JOIN intern_application a ON a.id = i.application_id AND a.tenant_id = i.tenant_id AND a.del_flag = '0'
+            LEFT JOIN intern_company c ON c.id = a.company_id AND c.tenant_id = i.tenant_id AND c.del_flag = '0'
+            LEFT JOIN intern_job j ON j.id = a.job_id AND j.tenant_id = i.tenant_id AND j.del_flag = '0'
+    </sql>
+
+    <select id="selectInterviewPage" resultType="org.dromara.intern.domain.vo.InternInterviewVo">
+        <include refid="interviewSelect" />
+        ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectInterviewList" resultType="org.dromara.intern.domain.vo.InternInterviewVo">
+        <include refid="interviewSelect" />
+        ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectInterviewById" resultType="org.dromara.intern.domain.vo.InternInterviewVo">
+        <include refid="interviewSelect" />
+        WHERE i.id = #{id}
+            AND i.del_flag = '0'
+    </select>
+
+</mapper>
